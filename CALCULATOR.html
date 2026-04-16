@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Theme Calculator</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #121212, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            color: #f0f0f0;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 350px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(74, 138, 255, 0.3),
+                        0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid #363636;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, #4a8aff, #ff7043, #4a8aff);
+            background-size: 400%;
+            border-radius: 14px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .calculator:hover::before {
+            opacity: 0.15;
+            animation: animate 20s linear infinite;
+        }
+
+        @keyframes animate {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+
+        .calculator-display {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: right;
+            font-size: 1.5rem;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+            border-image: linear-gradient(45deg, #4a8aff, #ff7043) 1;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .display-input, .display-result {
+            transition: all 0.3s ease;
+        }
+
+        .display-input {
+            font-size: 1rem;
+            color: #828282;
+            height: 20px;
+        }
+
+        .display-result {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+        }
+
+        .calculator-inputs input,
+        .btn {
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .calculator-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calculator-inputs input {
+            background: #2d2d2d;
+            border: 1px solid #3d3d3d;
+            color: #f0f0f0;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .calculator-inputs input:focus {
+            border-color: #4a8aff;
+        }
+
+        .calculator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-number {
+            background: #2d2d2d;
+            color: #f0f0f0;
+        }
+
+        .btn-operator {
+            background: #4a8aff;
+            color: white;
+        }
+
+        .btn-equals {
+            background: #ff7043;
+            color: white;
+        }
+
+        .btn-clear {
+            background: #363636;
+            color: #ff6666;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-operator {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-operator::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+
+        .btn-operator:hover::after {
+            transform: translateX(0);
+        }
+</style>
+</head>
+<body>
+<div class="calculator">
+<div class="calculator-display">
+<div class="display-input" id="display-input"></div>
+<div class="display-result" id="display-result">0</div>
+</div>
+
+<div class="calculator-inputs">
+<input type="number" id="num1" placeholder="First number" aria-label="First number for calculation">
+<input type="number" id="num2" placeholder="Second number" aria-label="Second number for calculation">
+</div>
+
+<div class="calculator-buttons">
+<button class="btn btn-number" onclick="appendToInput('7')">7</button>
+<button class="btn btn-number" onclick="appendToInput('8')">8</button>
+<button class="btn btn-number" onclick="appendToInput('9')">9</button>
+<button class="btn btn-operator" onclick="setOperator('divide')">÷</button>
+
+<button class="btn btn-number" onclick="appendToInput('4')">4</button>
+<button class="btn btn-number" onclick="appendToInput('5')">5</button>
+<button class="btn btn-number" onclick="appendToInput('6')">6</button>
+<button class="btn btn-operator" onclick="setOperator('multiply')">×</button>
+
+<button class="btn btn-number" onclick="appendToInput('1')">1</button>
+<button class="btn btn-number" onclick="appendToInput('2')">2</button>
+<button class="btn btn-number" onclick="appendToInput('3')">3</button>
+<button class="btn btn-operator" onclick="setOperator('subtract')">-</button>
+
+<button class="btn btn-number" onclick="appendToInput('0')">0</button>
+<button class="btn btn-number" onclick="appendToInput('.')">.</button>
+<button class="btn btn-clear" onclick="clearAll()">C</button>
+<button class="btn btn-operator" onclick="setOperator('add')">+</button>
+
+<button class="btn btn-equals" style="grid-column: span 4" onclick="performCalculation()">=</button>
+</div>
+</div>
+
+<script>
+        let currentInput = '0';
+        let previousInput = '';
+        let operation = null;
+        let resetInput = false;
+
+        function updateDisplay() {
+            const displayInput = document.getElementById('display-input');
+            const displayResult = document.getElementById('display-result');
+
+            displayResult.textContent = currentInput;
+            if (operation) {
+                displayInput.textContent = `${previousInput} ${getSymbol(operation)}`;
+            } else {
+                displayInput.textContent = '';
+            }
+        }
+
+        function appendToInput(number) {
+            if (currentInput === '0' || resetInput) {
+                currentInput = number;
+                resetInput = false;
+            } else {
+                currentInput += number;
+            }
+            updateDisplay();
+        }
+
+        function setOperator(op) {
+            if (operation && !resetInput) {
+                performCalculation();
+            }
+            operation = op;
+            previousInput = currentInput;
+            resetInput = true;
+            updateDisplay();
+        }
+
+        function performCalculation() {
+            if (!operation || resetInput) return;
+
+            let result;
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+
+            switch (operation) {
+                case 'add':
+                    result = prev + current;
+                    break;
+                case 'subtract':
+                    result = prev - current;
+                    break;
+                case 'multiply':
+                    result = prev * current;
+                    break;
+                case 'divide':
+                    result = current === 0 ? 'Error: Div by 0' : prev / current;
+                    break;
+                default:
+                    return;
+            }
+
+            currentInput = typeof result === 'number' 
+                ? (Number.isInteger(result) ? result.toString() : result.toFixed(2))
+                : result;
+            operation = null;
+            resetInput = true;
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentInput = '0';
+            previousInput = '';
+            operation = null;
+            updateDisplay();
+        }
+
+        function getSymbol(op) {
+            switch (op) {
+                case 'add': return '+';
+                case 'subtract': return '-';
+                case 'multiply': return '×';
+                case 'divide': return '÷';
+                default: return '';
+            }
+        }
+</script>
+</body>
+</html>

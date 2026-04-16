@@ -1,0 +1,27 @@
+.section {
+    border: 0.9px solid whitesmoke;
+    border-radius: 20px;
+    animation: normal;
+background-image:  radial-gradient( whitesmoke,white, dimgrey);
+padding: 50px;
+margin-bottom: 50px;
+font-size: xx-large;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+color:rgb(24, 12, 3);
+}
+
+.button {
+    border: 0.9px solid rgb(94, 62, 3);
+    border-radius: 50px;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: rgb(185, 185, 8);
+    text-decoration: none;
+    color: palegoldenrod;
+    box-shadow: 2px 3px 3px black;
+}
+
+.MP {
+    text-align: center;
+    color: orange;
+}
